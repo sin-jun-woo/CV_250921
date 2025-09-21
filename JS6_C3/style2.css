@@ -1,0 +1,101 @@
+/* Webkit 기반 브라우저(Chrome, Safari 등)에서 스크롤바의 전체적인 스타일을 정의합니다. */
+::-webkit-scrollbar {
+  /* 스크롤바의 너비를 5px로 설정합니다. */
+  width: 5px;
+}
+
+/* 스크롤바의 트랙(배경) 부분 스타일을 정의합니다. */
+::-webkit-scrollbar-track {
+  /* 트랙 내부에 그림자 효과를 주어 입체감을 더합니다. */
+  -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.1);
+  /* 트랙의 모서리를 둥글게 만듭니다. */
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+}
+
+/* 스크롤바의 핸들(움직이는 막대) 부분 스타일을 정의합니다. */
+::-webkit-scrollbar-thumb {
+  /* 핸들의 모서리를 둥글게 만듭니다. */
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+  /* 핸들의 배경색을 반투명한 검은색으로 설정합니다. */
+  background: rgba(0, 0, 0, 0.2);
+  /* 핸들 내부에 그림자 효과를 줍니다. */
+  -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.5);
+}
+
+/* 창이 비활성화 상태일 때의 스크롤바 핸들 스타일을 정의합니다. */
+::-webkit-scrollbar-thumb:window-inactive {
+  /* 비활성화 시 핸들 배경색을 약간 더 진하게 설정합니다. */
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* body 태그에 적용될 스타일입니다. 페이지 콘텐츠를 수직/수평 중앙에 배치합니다. */
+body {
+  /* 자식 요소(.container)를 Flexbox 레이아웃으로 배치합니다. */
+  display: flex;
+  /* 자식 요소를 세로(위에서 아래로)로 정렬합니다. */
+  flex-direction: column;
+  /* 주축(세로) 방향으로 자식 요소를 가운데 정렬합니다. */
+  justify-content: center;
+  /* 너비를 뷰포트의 100%로 설정합니다. */
+  width: 100%;
+  /* 높이를 500px로 고정합니다. */
+  height: 500px;
+}
+
+/* 모든 img 태그에 적용될 스타일입니다. */
+img {
+  /* 이미지의 너비를 부모 요소의 100%에 맞춥니다. */
+  width: 100%;
+}
+
+/* h1 태그(제목)에 적용될 스타일입니다. */
+h1 {
+  /* 텍스트를 가운데 정렬합니다. */
+  text-align: center;
+}
+
+/* h2 태그(부제목)에 적용될 스타일입니다. */
+h2 {
+  /* 아래쪽 바깥 여백을 10px로 설정합니다. */
+  margin-bottom: 10px;
+  /* 배경색을 설정합니다. */
+  background: #e5c295;
+}
+
+/* 'container' 클래스(일기장 전체)에 적용될 스타일입니다. */
+.container {
+  /* 최대 너비를 600px로 제한하여 너무 커지지 않게 합니다. */
+  max-width: 600px;
+  /* 높이를 부모 요소(body)의 100%로 설정합니다. (여기서는 500px) */
+  height: 100%;
+  /* padding과 border를 너비/높이에 포함시켜 계산합니다. */
+  box-sizing: border-box;
+  /* 모든 방향에 10px의 안쪽 여백을 줍니다. */
+  padding: 10px;
+  /* 내용이 컨테이너 크기를 넘어가면 스크롤바를 자동으로 표시합니다. */
+  overflow: auto;
+  /* 1px 두께의 회색 실선 테두리를 추가합니다. */
+  border: 1px solid #ccc;
+  /* 원형 방사형 그라데이션 배경을 적용합니다. */
+  background: radial-gradient(
+    circle,
+    rgb(255, 247, 237) 43%,
+    rgb(219 195 171) 100%
+  );
+}
+
+/* 'image-section' 클래스(이미지 영역)에 적용될 스타일입니다. */
+.image-section {
+  /* 자식 요소(이미지 컨테이너)를 Flexbox 레이아웃으로 배치합니다. */
+  display: flex;
+  /* 자식 요소들을 세로로 정렬합니다. */
+  flex-direction: column;
+  /* 너비를 부모 요소의 100%로 설정합니다. */
+  width: 100%;
+  /* 아래쪽 바깥 여백을 24px로 설정하여 텍스트 내용과 간격을 둡니다. */
+  margin-bottom: 24px;
+  /* 자식 요소들 사이의 간격을 8px로 설정합니다. */
+  gap: 8px;
+}

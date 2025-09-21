@@ -1,0 +1,140 @@
+<!-- HTML5 문서 유형임을 선언합니다. -->
+<!DOCTYPE html>
+<!-- <html>은 HTML 문서의 최상위 요소입니다. 콘텐츠가 한국어이므로 lang="ko"로 변경하는 것이 좋습니다. -->
+<html lang="ko">
+  <head>
+    <!-- 문자 인코딩을 UTF-8로 설정하여 한글 등 다국어 문자가 깨지지 않도록 합니다. -->
+    <meta charset="UTF-8" />
+    <!-- 뷰포트 설정을 통해 모바일 기기 등 다양한 화면 크기에서 페이지가 적절하게 보이도록 합니다. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 브라우저 탭에 표시될 문서의 제목을 설정합니다. -->
+    <title>Document</title>
+    <!-- Google Fonts에서 Material Symbols 아이콘과 'Do Hyeon' 폰트를 불러옵니다. -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    />
+    <link rel="stylesheet" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.gstatic.com" crossorigin="" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap"
+    />
+    <!-- 이 페이지와 관련된 CSS 파일들을 연결합니다. -->
+    <link rel="stylesheet" href="./detail.css" />
+    <link rel="stylesheet" href="./global.css" />
+    <link rel="stylesheet" href="./index.css" />
+    <!-- HTML 파일 내부에 직접 스타일을 정의합니다. (주로 캐러셀 관련) -->
+    <style>
+      /* 캐러셀(이미지 슬라이드)의 기본 레이아웃을 설정합니다. */
+      .carousel {
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+      }
+      /* 캐러셀 전체 컨테이너의 위치 기준을 설정합니다. */
+      .carousel-container {
+        position: relative;
+      }
+      /* 캐러셀 좌우 버튼의 스타일과 위치를 설정합니다. */
+      .carousel-button {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        padding: 15px 20px;
+        cursor: pointer;
+        font-size: 40px;
+        background: rgba(240, 240, 240, 0.5);
+        color: rgb(60, 72, 107);
+      }
+      /* 'next' 클래스를 가진 버튼을 오른쪽에 배치합니다. */
+      .carousel-button.next {
+        right: 0;
+      }
+    </style>
+  </head>
+  <!-- <body> 태그는 웹페이지에 실제로 표시되는 모든 콘텐츠를 담는 부분입니다. -->
+  <body>
+    <!-- class="sticky"는 스크롤 시 상단에 고정되는 헤더 영역입니다. -->
+    <header class="sticky">
+      <!-- id="logo"는 웹사이트의 로고입니다. -->
+      <div id="logo">💖어메이징마켓💖</div>
+      <!-- <nav>는 메뉴 등 네비게이션 링크를 그룹화하는 시맨틱 태그입니다. -->
+      <nav id="menu">
+        <!-- 장바구니 아이콘 버튼입니다. -->
+        <button class="icon icon-nav material-symbols-rounded" id="button-cart">
+          shopping_cart_checkout
+        </button>
+        <!-- 사용자(마이페이지) 아이콘 버튼입니다. -->
+        <button class="icon icon-nav material-symbols-rounded">person</button>
+      </nav>
+    </header>
+    <!-- <main>은 페이지의 핵심 콘텐츠를 담는 시맨틱 태그입니다. -->
+    <main>
+      <!-- class="container"는 상품 상세 정보의 메인 레이아웃을 잡는 컨테이너입니다. -->
+      <div class="container flex-row">
+        <!-- class="carousel-container"는 이미지 슬라이드와 버튼들을 함께 감싸는 컨테이너입니다. -->
+        <div class="carousel-container">
+          <!-- 캐러셀 이전/다음 버튼입니다. -->
+          <button class="carousel-button prev">◀</button>
+          <button class="carousel-button next">▶</button>
+          <!-- class="carousel"은 실제로 이미지가 들어가는 슬라이드 영역입니다. -->
+          <div class="carousel">
+            <img
+              src="https://storage.googleapis.com/codingvalley/src/WPH_pC_product1.webp"
+              alt="상품 이미지"
+              class="product-image"
+            />
+            <img
+              src="https://storage.googleapis.com/codingvalley/src/WPH_pC_product2.webp"
+              alt="상품 이미지"
+              class="product-image"
+            />
+            <img
+              src="https://storage.googleapis.com/codingvalley/src/WPH_pC_product3.webp"
+              alt="상품 이미지"
+              class="product-image"
+            />
+          </div>
+        </div>
+        <!-- <section>은 상품의 상세 정보(이름, 가격, 버튼 등)를 담는 시맨틱 태그입니다. -->
+        <section id="util">
+          <div>
+            <h1 class="product-title">
+              [겨울 목도리 모음] 3가지 따뜻한 목도리 SET
+            </h1>
+            <h2 id="detail-item-price" class="item-price">21,000원</h2>
+            <h2 id="detail-saled-price" class="saled-price">15,000원</h2>
+          </div>
+          <div>
+            <!-- 장바구니, 구매하기 버튼을 담는 컨테이너입니다. -->
+            <div class="buttons flex-row">
+              <a href="#" class="buy-button">장바구니</a>
+              <a href="#" class="buy-button">구매하기</a>
+            </div>
+            <!-- 배송비 정보를 담는 영역입니다. -->
+            <div>
+              <p class="product-description">
+                <strong>배송비</strong> <br />
+                50,000원 미만 결제 시 배송비 3,000원 <br />
+                제주도를 포함한 도서/산간지역은 추가배송비 3,000원
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+      <!-- 상품의 긴 상세 설명 이미지를 담는 섹션입니다. -->
+      <section class="detail-description">
+        <img
+          src="https://storage.googleapis.com/codingvalley/src/WPH_pC_detail.webp"
+          alt="상품 상세 이미지"
+          class="detail-image"
+        />
+      </section>
+    </main>
+    <!-- <footer>는 페이지 하단의 저작권 정보 등을 담는 시맨틱 태그입니다. -->
+    <footer>AMAZING MARKET ⓒ 2024</footer>
+    <!-- 외부 JavaScript 파일을 연결합니다. 캐러셀 등 동적 기능을 담당합니다. -->
+    <script src="./index.js"></script>
+  </body>
+</html>

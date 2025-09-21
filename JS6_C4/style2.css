@@ -1,0 +1,135 @@
+/* body 태그에 적용될 스타일입니다. 페이지 전체 콘텐츠를 중앙에 배치합니다. */
+body {
+  /* 자식 요소들을 Flexbox 레이아웃으로 배치합니다. */
+  display: flex;
+  /* 자식 요소들을 세로(위에서 아래로)로 정렬합니다. */
+  flex-direction: column;
+  /* 교차축(가로) 방향으로 자식 요소들을 가운데 정렬합니다. */
+  align-items: center;
+  /* 주축(세로) 방향으로 자식 요소들을 가운데 정렬합니다. */
+  justify-content: center;
+  /* 너비를 뷰포트의 100%로 설정합니다. */
+  width: 100%;
+  /* 높이를 콘텐츠의 크기에 맞게 자동으로 조절합니다. */
+  height: fit-content;
+  /* 위아래/좌우로 2.5%의 안쪽 여백을 줍니다. */
+  padding: 2.5%;
+}
+
+/* h1 태그(제목)에 적용될 스타일입니다. */
+h1 {
+  /* 텍스트를 가운데 정렬합니다. */
+  text-align: center;
+  /* 아래쪽에 1px 두께의 회색 실선 테두리를 추가합니다. */
+  border-bottom: 1px solid #ccc;
+  /* 바깥 여백을 제거합니다. */
+  margin: 0;
+  /* 위아래/좌우로 0.5rem의 안쪽 여백을 줍니다. */
+  padding: 0.5rem;
+}
+
+/* 'container' 클래스(스크롤 영역)에 적용될 스타일입니다. */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  /* 최대 너비를 600px로 제한하여 너무 커지지 않게 합니다. */
+  max-width: 600px;
+  /* 높이를 500px로 고정합니다. */
+  height: 500px;
+  padding: 2.5%;
+  /* 내용이 컨테이너 크기를 넘어가면 스크롤바를 자동으로 표시합니다. */
+  overflow: auto;
+}
+
+/* 'inner-container' 클래스(콘텐츠와 광고를 가로로 배치)에 적용될 스타일입니다. */
+.inner-container {
+  display: flex;
+  width: 100%;
+}
+
+/* 'content' 클래스(본문 내용)에 적용될 스타일입니다. */
+.content {
+  width: 100%;
+  height: fit-content;
+  /* 좌우로 2.5%의 안쪽 여백을 줍니다. */
+  padding: 0 2.5%;
+  /* 글자 크기를 0.8rem으로 설정합니다. */
+  font-size: 0.8rem;
+}
+
+/* 'sticky-ad' 클래스(스크롤을 따라오는 광고)에 적용될 스타일입니다. */
+.sticky-ad {
+  /* 스크롤 시 상위 컨테이너(.container) 내에서 위치가 고정됩니다. */
+  position: sticky;
+  /* 상단에서 10px 떨어진 위치에 고정됩니다. */
+  top: 10px;
+  /* 너비를 35%로 설정합니다. */
+  width: 35%;
+  height: fit-content;
+  margin-top: 2.5%;
+  padding: 4% 2.5% 2.5%;
+  /* 그라데이션 배경을 적용합니다. */
+  background: linear-gradient(
+    0deg,
+    rgba(233, 146, 163, 1) 0%,
+    rgba(158, 64, 255, 1) 100%
+  );
+  text-align: center;
+}
+
+/* 'sticky-ad' 내부의 모든 자식 요소(*)에 적용될 스타일입니다. */
+.sticky-ad * {
+  /* 모든 자식 요소의 바깥 여백을 제거하여 정렬을 용이하게 합니다. */
+  margin: 0;
+}
+
+/* 'sticky-ad' 내부의 h2 태그에 적용될 스타일입니다. */
+.sticky-ad h2 {
+  color: #ffffff;
+  font-size: 1.25rem;
+}
+
+/* 'sticky-ad' 내부의 p 태그에 적용될 스타일입니다. */
+.sticky-ad p {
+  font-size: 0.6rem;
+}
+
+/* 'ad-tag' 클래스(광고 표시 태그)에 적용될 스타일입니다. */
+.sticky-ad .ad-tag {
+  /* 부모 요소(.sticky-ad)를 기준으로 위치를 절대적으로 지정합니다. */
+  position: absolute;
+  display: flex;
+  align-items: center;
+  /* 왼쪽 상단 모서리에 배치합니다. */
+  top: 1px;
+  left: 1px;
+  font-size: 0.6rem;
+  color: #0000d4;
+  background-color: white;
+}
+
+/* 'ad-tag' 뒤에 정보 아이콘(ⓘ)을 가상 요소로 추가합니다. */
+.sticky-ad .ad-tag::after {
+  content: "ⓘ";
+  font-size: 0.8em;
+  margin-left: 2px;
+}
+
+/* 'sale' 클래스(세일 문구)에 적용될 스타일입니다. */
+.sticky-ad .sale {
+  display: inline-block;
+  margin: 10% 0;
+  padding: 0 5%;
+  color: #410080;
+  background-color: white;
+  font-weight: 600;
+}
+
+/* 'desc' 클래스(광고 설명)에 적용될 스타일입니다. */
+.sticky-ad .desc {
+  padding: 5%;
+  /* 반투명한 흰색 배경을 적용합니다. */
+  background: rgba(255, 255, 255, 0.3);
+}

@@ -1,0 +1,121 @@
+/* Google Material Symbols 아이콘의 기본 스타일을 설정합니다. */
+.material-symbols-rounded {
+  /* 아이콘의 채움, 굵기, 그라데이션 등 세부 속성을 조정합니다. */
+  font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+  font-size: 44px;
+}
+
+/* 모든 요소(*)에 적용될 공통 스타일입니다. */
+* {
+  /* padding과 border를 요소의 너비와 높이에 포함시켜 계산하도록 합니다. 레이아웃 관리가 용이해집니다. */
+  box-sizing: border-box;
+}
+
+/* body 태그에 적용될 스타일입니다. 페이지의 전반적인 폰트, 너비, 레이아웃을 설정합니다. */
+body {
+  /* 자식 요소의 absolute/sticky 위치 지정의 기준점이 됩니다. */
+  position: relative;
+  /* 좌우 마진을 auto로 주어 콘텐츠를 수평 중앙에 배치합니다. */
+  margin: 0 auto;
+  padding: 0 14px;
+  /* 기본 폰트를 'Do Hyeon'으로 설정하고, 실패 시 sans-serif 계열 폰트를 사용합니다. */
+  font-family: "Do Hyeon", sans-serif;
+  font-size: 14px;
+  /* 페이지의 최대 너비를 1440px로 제한합니다. */
+  max-width: 1440px;
+  /* 단어가 길어 영역을 벗어날 때 줄바꿈 규칙을 설정합니다. (한글 등에서 단어 단위로 줄바꿈) */
+  word-break: keep-all;
+}
+
+/* 모든 a 태그(링크)에 적용될 스타일입니다. */
+a {
+  /* 텍스트 밑줄을 제거합니다. */
+  text-decoration-line: none;
+  text-decoration: none;
+  color: black;
+}
+
+/* 'sticky' 클래스(헤더 등)에 적용될 스타일입니다. 스크롤 시 상단에 고정됩니다. */
+.sticky {
+  padding-top: 10px;
+  /* 스크롤 시 화면 상단(top: 0)에 고정됩니다. */
+  position: sticky;
+  top: 0;
+  background-color: rgb(60, 72, 107);
+  /* 다른 요소들보다 위에 표시되도록 z-index를 설정합니다. */
+  z-index: 100;
+  max-width: 1440px;
+  box-sizing: border-box;
+  margin-bottom: 10px;
+}
+
+/* header 태그에 적용될 스타일입니다. */
+header {
+  /* 자식 요소(로고, 메뉴)를 가로로 배치하고 양쪽 끝으로 보냅니다. */
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  /* 자식 요소들을 세로 중앙에 정렬합니다. */
+  align-items: center;
+  width: 100%;
+  height: 100px;
+  text-align: center;
+  padding: 10px;
+  box-sizing: border-box;
+  color: rgb(255, 255, 255);
+}
+
+/* id가 'logo'인 요소에 적용될 스타일입니다. */
+#logo {
+  font-size: 70px;
+  margin: 5px 0px;
+  /* 마우스 커서를 올렸을 때 손가락 모양으로 변경합니다. */
+  cursor: pointer;
+}
+
+/* id가 'menu'인 요소(메뉴 컨테이너)에 적용될 스타일입니다. */
+#menu {
+  display: flex;
+  flex-direction: row;
+  /* 자식 요소들을 균등한 간격으로 배치합니다. */
+  justify-content: space-around;
+  align-items: center;
+  cursor: pointer;
+  font-size: 24px;
+}
+
+/* 'icon' 클래스(개별 메뉴 아이콘)에 적용될 스타일입니다. */
+.icon {
+  display: flex;
+  flex-direction: row;
+  margin: 0 20px;
+  align-items: center;
+  color: rgb(249, 217, 73);
+  text-decoration: none;
+  /* 아이콘 크기를 1.8배로 확대합니다. */
+  transform: scale(1.8);
+}
+
+/* 아이콘에 마우스를 올렸을 때(hover) 적용될 스타일입니다. */
+.icon:hover {
+  /* 글자를 더 굵게 만듭니다. */
+  font-weight: 900;
+}
+
+/* footer 태그에 적용될 스타일입니다. */
+footer {
+  border-top: 1px solid rgb(230, 230, 230);
+  margin-top: 30px;
+  color: rgb(184, 184, 184);
+  text-align: center;
+  margin: 15px 0px;
+  font-size: 12px;
+  /* 줄 높이를 1.5배로 설정하여 가독성을 높입니다. */
+  line-height: 150%;
+}
+
+/* article 태그의 직계 자식인 img 태그에 적용될 스타일입니다. */
+article > img {
+  width: 100%;
+  height: auto;
+}

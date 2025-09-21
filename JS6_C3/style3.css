@@ -1,0 +1,113 @@
+/* @font-face 규칙을 사용하여 'Song Myung'이라는 이름의 웹 폰트를 정의하고 불러옵니다. */
+@font-face {
+  /* 폰트의 이름을 'Song Myung'으로 지정합니다. */
+  font-family: "Song Myung";
+  /* 폰트 스타일을 'normal'(기본)으로 설정합니다. */
+  font-style: normal;
+  /* 폰트 굵기를 400(보통)으로 설정합니다. */
+  font-weight: 400;
+  /* 폰트 로딩 방식(font-display)을 'swap'으로 설정하여, 폰트가 로딩되는 동안 대체 폰트를 먼저 보여줍니다. */
+  font-display: swap;
+  /* 폰트 파일의 위치(URL)와 포맷을 지정합니다. */
+  src: url("https://storage.googleapis.com/codingvalley/src/SongMyung.woff2")
+    format("woff2");
+}
+
+/* body 태그에 적용될 스타일입니다. 페이지 전체 콘텐츠를 중앙에 배치합니다. */
+body {
+  /* 자식 요소들을 Flexbox 레이아웃으로 배치합니다. */
+  display: flex;
+  /* 자식 요소들을 세로(위에서 아래로)로 정렬합니다. */
+  flex-direction: column;
+  /* 주축(세로) 방향으로 자식 요소들을 가운데 정렬합니다. */
+  justify-content: center;
+  /* 너비를 뷰포트의 100%로 설정합니다. */
+  width: 100%;
+  /* 높이를 콘텐츠의 크기에 맞게 자동으로 조절합니다. */
+  height: fit-content;
+  /* 최소 높이를 500px로 설정하여 콘텐츠가 적어도 이 높이를 가지도록 합니다. */
+  min-height: 500px;
+}
+
+/* h1 태그에 적용될 스타일입니다. */
+h1 {
+  /* 위에서 정의한 'Song Myung' 폰트를 적용하고, 실패 시 serif 계열 폰트를 사용합니다. */
+  font-family: "Song Myung", serif;
+  /* 폰트 굵기를 400(보통)으로 설정합니다. */
+  font-weight: 400;
+  /* 폰트 스타일을 'normal'(기본)으로 설정합니다. */
+  font-style: normal;
+}
+
+/* h4 태그에 적용될 스타일입니다. */
+h4 {
+  /* 텍스트를 가운데 정렬합니다. */
+  text-align: center;
+}
+
+/* button 태그에 적용될 스타일입니다. */
+button {
+  /* 너비를 부모 요소의 40%로 설정합니다. */
+  width: 40%;
+  /* 위아래 바깥 여백을 10%, 좌우는 0으로 설정합니다. */
+  margin: 10% 0;
+  /* 안쪽 여백을 5%로 설정합니다. */
+  padding: 5%;
+  /* 글자색을 흰색으로 설정합니다. */
+  color: white;
+  /* 배경색을 설정합니다. */
+  background-color: #494949;
+  /* 테두리를 제거합니다. */
+  border: none;
+  /* 마우스 커서를 올렸을 때 손가락 모양으로 변경합니다. */
+  cursor: pointer;
+}
+
+/* 'container' 클래스에 적용될 스타일입니다. */
+.container {
+  /* 자식 요소들을 Flexbox 레이아웃으로 배치합니다. */
+  display: flex;
+  /* 자식 요소들을 세로로 정렬합니다. */
+  flex-direction: column;
+  /* 교차축(가로) 방향으로 자식 요소들을 가운데 정렬합니다. */
+  align-items: center;
+  /* 너비를 250px로 고정합니다. */
+  width: 250px;
+  /* 좌우 바깥 여백을 'auto'로 설정하여 수평 중앙에 배치합니다. */
+  margin: 0 auto;
+  /* 모든 방향에 20px의 안쪽 여백을 줍니다. */
+  padding: 20px;
+  /* 배경색을 설정합니다. */
+  background-color: #e5e5e0;
+}
+
+/* 'title' 클래스에 적용될 스타일입니다. */
+.title {
+  /* 자식 요소들을 Flexbox 레이아웃으로 배치합니다. */
+  display: flex;
+  /* 주축(가로) 방향으로 자식 요소들을 가운데 정렬합니다. */
+  justify-content: center;
+  /* 교차축(세로) 방향으로 자식 요소들을 가운데 정렬합니다. */
+  align-items: center;
+  /* 자식 요소들 사이의 간격을 10px로 설정합니다. */
+  gap: 10px;
+  /* 너비를 부모 요소의 100%로 설정합니다. */
+  width: 100%;
+  /* 위쪽과 아래쪽에 1px 두께의 붉은 실선 테두리를 추가합니다. */
+  border-top: 1px solid #f81451;
+  border-bottom: 1px solid #f81451;
+}
+
+/* 'overflow-controlled' 클래스에 적용될 스타일입니다. 콘텐츠의 높이를 제한합니다. */
+.overflow-controlled {
+  /* 높이를 240px로 고정합니다. */
+  height: 240px;
+}
+
+/* 'overflow-controlled' 클래스 내부에 있는 'content' 클래스에 적용될 스타일입니다. */
+.overflow-controlled .content {
+  /* 내용이 부모 요소('overflow-controlled')의 높이를 넘어가면 숨깁니다. */
+  overflow: hidden;
+  /* 아래쪽 바깥 여백을 10px로 설정합니다. */
+  margin-bottom: 10px;
+}

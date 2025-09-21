@@ -1,0 +1,43 @@
+/* body 태그에 적용될 스타일입니다. 페이지 전체 콘텐츠를 중앙에 배치합니다. */
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  height: fit-content;
+}
+
+/* h1 태그(타이핑될 텍스트)에 적용될 스타일입니다. */
+h1 {
+  /* 위 100px, 아래 50px의 바깥 여백을 줍니다. */
+  margin: 100px 0 50px 0;
+}
+
+/* button 태그(시작 버튼)에 적용될 스타일입니다. */
+button {
+  height: 70px;
+  padding: 0 5%;
+  color: black;
+  background-color: #ffe3ce;
+  font-weight: bold;
+  border: 1.5px solid #f3a3a3;
+  /* border-radius를 매우 큰 값으로 주어 알약 모양 버튼을 만듭니다. */
+  border-radius: 9999px;
+}
+
+/* 'container' 클래스(전체 콘텐츠를 감싸는 컨테이너)에 적용될 스타일입니다. */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* 높이를 300px로 고정합니다. */
+  height: 300px;
+}
+
+/* 'h1-area' 클래스(텍스트가 표시될 영역)에 적용될 스타일입니다. */
+.h1-area {
+  /* 부모 요소(.container) 높이의 77%를 차지합니다. */
+  height: 77%;
+  /* 텍스트를 가운데 정렬합니다. */
+  text-align: center;
+}

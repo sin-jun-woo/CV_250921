@@ -1,0 +1,116 @@
+/* h1 태그(제목)에 적용될 스타일입니다. */
+h1 {
+  font-size: 36px;
+  margin: 16px 0 32px;
+}
+
+/* button 태그에 적용될 스타일입니다. */
+button {
+  margin: 32px;
+  padding: 8px 16px;
+  border: none;
+  /* border-radius를 매우 큰 값으로 주어 알약 모양 버튼을 만듭니다. */
+  border-radius: 9999px;
+  font-size: 20px;
+}
+
+/* 'container' 클래스(페이지 전체 레이아웃)에 적용될 스타일입니다. */
+.container {
+  /* 자식 요소들을 Flexbox 레이아웃으로 배치하고 중앙 정렬합니다. */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 'card-box' 클래스(카드 전체를 감싸는 컨테이너)에 적용될 스타일입니다. */
+.card-box {
+  /* 자식 요소의 absolute 위치 지정의 기준점이 됩니다. */
+  position: relative;
+  width: 300px;
+  height: 300px;
+}
+
+/* 카드 앞면과 뒷면 카드들의 공통적인 테두리 스타일입니다. */
+.card-box .card,
+.card-box .front {
+  border-radius: 16px;
+  border: 1.5px solid black;
+}
+
+/* 'front' 클래스(가장 앞에 보이는 카드 표지)에 적용될 스타일입니다. */
+.card-box .front {
+  /* 'card-box' 내부에 절대 위치로 배치됩니다. */
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 92.5%;
+  background-color: #dd4160;
+  border: 1.5px solid #711717;
+  /* 오른쪽 모서리는 둥글지 않게 하여 책등처럼 보이게 합니다. */
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  font-size: 22px;
+  /* z-index를 1로 설정하여 다른 카드들보다 위에 표시되도록 합니다. */
+  z-index: 1;
+}
+
+/* 'desc' 클래스(카드 앞면의 설명 텍스트)에 적용될 스타일입니다. */
+.card-box .desc {
+  padding: 5%;
+  border: 1px solid #000000dd;
+  color: white;
+  /* 반투명한 검은색 배경을 적용합니다. */
+  background-color: #00000041;
+  text-align: center;
+}
+
+/* 'back' 클래스(뒷면에 쌓인 카드들의 컨테이너)에 적용될 스타일입니다. */
+.card-box .back {
+  /* 'card-box' 내부에 절대 위치로 배치됩니다. */
+  position: absolute;
+  /* 오른쪽에 배치됩니다. */
+  right: 0;
+  height: 100%;
+  width: 30%;
+}
+
+/* 'card' 클래스(뒷면에 쌓인 개별 카드)에 적용될 스타일입니다. */
+.card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  /* 각 카드의 높이를 부모(.back)의 25%로 설정하여 4개가 겹치도록 합니다. */
+  height: 25%;
+  padding: 0 15%;
+  /* 오른쪽 여백을 50% 주어 카드가 왼쪽으로 밀려나 겹쳐 보이게 합니다. */
+  margin-right: 50%;
+}
+
+/* :nth-child 선택자를 사용하여 각 카드에 다른 색상을 적용합니다. */
+/* 4로 나눈 나머지가 1인 요소 (1번째, 5번째, ...) */
+.card-box .card:nth-child(4n + 1) {
+  background-color: #e17a35;
+  border: 1.5px solid #712c17;
+}
+
+/* 4로 나눈 나머지가 2인 요소 (2번째, 6번째, ...) */
+.card-box .card:nth-child(4n + 2) {
+  background-color: #ffc824;
+  border: 1.5px solid #986c05;
+}
+
+/* 4로 나눈 나머지가 3인 요소 (3번째, 7번째, ...) */
+.card-box .card:nth-child(4n + 3) {
+  background-color: #7bb94c;
+  border: 1.5px solid #207117;
+}
+
+/* 4로 나누어 떨어지는 요소 (4번째, 8번째, ...) */
+.card-box .card:nth-child(4n) {
+  background-color: #247299;
+  border: 1.5px solid #173e71;
+}

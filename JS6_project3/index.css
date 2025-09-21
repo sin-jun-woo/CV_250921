@@ -1,0 +1,239 @@
+/* main */
+
+/* article 태그의 너비를 부모 요소의 100%로 설정합니다. */
+article {
+  width: 100%;
+}
+
+/* 'icon-add-cart' 클래스(장바구니 아이콘)의 색상을 설정합니다. */
+.icon-add-cart {
+  color: rgb(244, 80, 80);
+}
+
+/* 'brand-logo' 클래스를 'brand-logo'라는 grid-area 이름으로 지정합니다. (CSS Grid 레이아웃에서 사용) */
+.brand-logo {
+  grid-area: brand-logo;
+}
+
+/* 'icon-nav' 클래스(네비게이션 아이콘)의 색상을 설정합니다. */
+.icon-nav {
+  color: rgb(255, 255, 255);
+}
+
+/* 'section-title' 클래스(섹션 제목, 예: "Best Seller")에 적용될 스타일입니다. */
+.section-title {
+  background-color: rgb(244, 80, 80);
+  color: rgb(255, 255, 255);
+  margin-top: 60px;
+  margin-bottom: 0px;
+  padding: 14px;
+  font-size: 40px;
+}
+
+/* 'item-thumbnail'(상품 썸네일)에 마우스를 올렸을 때(hover) 적용될 스타일입니다. */
+.item-thumbnail:hover {
+  border-bottom: none;
+  /* 0.5초 동안 부드러운 전환 효과를 적용합니다. */
+  transition: 0.5s;
+  transition-timing-function: ease;
+  cursor: pointer;
+}
+
+/* 'item-info' 클래스(상품 정보 영역)에 적용될 스타일입니다. */
+.item-info {
+  /* 자식 요소들을 세로로, 시작점에 맞춰 정렬합니다. */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  /* 이 요소를 'item-info'라는 grid-area에 배치합니다. */
+  grid-area: item-info;
+}
+
+/* 'item-name' 클래스(상품명)에 적용될 스타일입니다. */
+.item-name {
+  margin: 10px 10px 5px 10px;
+  font-size: 25px;
+}
+
+/* 모든 a 태그(링크)에 마우스를 올렸을 때 적용될 스타일입니다. */
+a:hover {
+  color: rgb(244, 80, 80);
+  transition: 0.5s;
+}
+
+/* 'price-info' 클래스(가격 정보 영역)에 적용될 스타일입니다. */
+.price-info {
+  margin-bottom: 10px;
+}
+
+/* 'item-price' 클래스(원가)에 적용될 스타일입니다. */
+.item-price {
+  display: inline;
+  margin: 0px 0px 10px 10px;
+  /* 텍스트에 취소선을 추가합니다. */
+  text-decoration-color: rgb(60, 72, 107);
+  text-decoration-style: solid;
+  text-decoration: line-through;
+  font-size: 25px;
+}
+
+/* 'saled-price' 클래스(할인가)에 적용될 스타일입니다. */
+.saled-price {
+  display: inline;
+  color: rgb(244, 80, 80);
+  font-size: 25px;
+}
+
+/* button 태그의 기본 스타일을 초기화하여 커스텀 버튼으로 사용하기 용이하게 만듭니다. */
+button {
+  background: inherit;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  overflow: visible;
+  cursor: pointer;
+}
+
+/* 모든 img 태그에 적용될 스타일입니다. */
+img {
+  width: 100%;
+  height: 100%;
+  /* 이미지 비율을 유지하면서 컨테이너에 꽉 차도록 조절합니다. 이미지가 잘릴 수 있습니다. */
+  object-fit: cover;
+}
+
+/* figure 태그의 기본 바깥 여백을 제거합니다. */
+figure {
+  margin: 0;
+}
+
+/* 화면 너비가 800px 이하일 때 적용될 반응형 스타일입니다. */
+@media all and (max-width: 800px) {
+  body,
+  main {
+    margin: 0;
+  }
+
+  /* 헤더 레이아웃을 재정의합니다. */
+  header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 80px;
+    text-align: center;
+  }
+
+  /* article의 높이를 콘텐츠에 맞게 조절합니다. */
+  article {
+    height: fit-content;
+  }
+
+  /* 로고, 리스트, 제목, 아이콘 등의 글자 크기를 모바일 화면에 맞게 줄입니다. */
+  #logo {
+    font-size: 40px;
+  }
+
+  ul {
+    font-size: 16px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .icon-nav,
+  .icon-add-cart {
+    font-size: 20px;
+  }
+
+  /* 썸네일 호버 효과를 설정합니다. */
+  .item-thumbnail:hover {
+    cursor: pointer;
+  }
+
+  .item-name,
+  .item-price,
+  .saled-price {
+    font-size: 10px;
+    margin: 0;
+  }
+  .section-title {
+    font-size: 15px;
+  }
+  .icon {
+    margin: 10px;
+    font-size: 30px;
+    padding: 5px;
+  }
+}
+
+/* 화면 너비가 426px 이하일 때 적용될 추가 반응형 스타일입니다. (더 작은 모바일 화면) */
+@media all and (max-width: 426px) {
+  body,
+  main {
+    margin: 0;
+  }
+
+  .icon-nav,
+  .icon-add-cart {
+    font-size: 20px;
+  }
+
+  .item-thumbnail:hover {
+    cursor: pointer;
+  }
+
+  article {
+    height: fit-content;
+  }
+
+  #logo {
+    font-size: 20px;
+  }
+
+  .item-name,
+  .item-price,
+  .saled-price {
+    font-size: 9px;
+    margin: 0;
+  }
+  .section-title {
+    font-size: 12px;
+  }
+  .icon {
+    margin: 0;
+    font-size: 9px;
+    padding: 5px;
+  }
+}
+
+/* 'item' 클래스(개별 상품 카드)에 적용될 스타일입니다. */
+.item {
+  border-right: 1px solid rgb(60, 72, 107);
+  /* CSS Grid를 사용하여 레이아웃을 정의합니다. */
+  display: grid;
+  /* 행을 200px 높이와 나머지(1fr) 높이로 나눕니다. */
+  grid-template-rows: 200px 1fr;
+  /* 그리드 영역의 이름을 지정하여 배치합니다. */
+  grid-template-areas:
+    "item-thumbnail"
+    "item-info";
+}
+
+/* 'item-thumbnail' 클래스(상품 썸네일 영역)에 적용될 스타일입니다. */
+.item-thumbnail {
+  /* 이 요소를 'item-thumbnail' 그리드 영역에 배치합니다. */
+  grid-area: item-thumbnail;
+  border-bottom: 1px solid rgb(60, 72, 107);
+  background-position: center;
+  background-size: cover;
+}
+
+/* figcaption 태그를 화면에서 보이지 않게 숨깁니다. */
+figcaption {
+  display: none;
+}

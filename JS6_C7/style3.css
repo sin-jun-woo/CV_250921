@@ -1,0 +1,67 @@
+/* body 태그에 적용될 스타일입니다. 페이지 전체 콘텐츠를 중앙에 배치하고 배경을 검은색으로 설정합니다. */
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: fit-content;
+  background-color: black;
+}
+
+/* h2 태그(제목)에 적용될 스타일입니다. */
+h2 {
+  color: white;
+  /* 여러 개의 text-shadow를 겹쳐 네온사인처럼 빛나는 효과를 만듭니다. */
+  text-shadow: 0 0 5px #fff, 0 0 10px #fff34d, 0 0 20px #fff34d;
+  font-weight: normal;
+}
+
+/* input 태그(입력창)에 적용될 스타일입니다. */
+input {
+  width: 100%;
+  padding: 4px 8px;
+  color: black;
+  background: #f4f4ec;
+  border: none;
+  border-radius: 4px;
+}
+
+/* button 태그(전송 버튼)에 적용될 스타일입니다. */
+button {
+  padding: 10px 20px;
+  color: black;
+  background: #eaeadc;
+  border: none;
+  border-radius: 4px;
+}
+
+/* 'container' 클래스(전체 콘텐츠를 감싸는 컨테이너)에 적용될 스타일입니다. */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  /* 최대 너비를 700px로 제한하여 너무 커지지 않게 합니다. */
+  max-width: 700px;
+  /* 자식 요소들 사이의 간격을 10px로 설정합니다. */
+  gap: 10px;
+}
+
+/* 'display-area' 클래스(전광판)에 적용될 스타일입니다. */
+.display-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100px;
+  color: white;
+  background-color: #373737;
+  /* 노란색 점선 테두리를 추가합니다. */
+  border: #fff89c 5px dotted;
+  /* box-shadow와 text-shadow를 사용하여 전광판이 빛나는 효과를 만듭니다. */
+  box-shadow: 0 0 5px #fff, 0 0 42px rgba(255, 243, 77, 0.721);
+  font-size: 32px;
+  font-weight: bold;
+  text-shadow: 0 0 3px #fff, 0 0 7px #fff34d, 0 0 15px #fff34d;
+}

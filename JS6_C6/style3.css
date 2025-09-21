@@ -1,0 +1,148 @@
+/* body 태그에 적용될 스타일입니다. 페이지 전체 콘텐츠를 중앙에 배치합니다. */
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  height: fit-content;
+}
+
+/* button 태그(방향키)에 적용될 스타일입니다. */
+button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  /* 가로 세로 비율을 1:1로 고정하여 정사각형을 만듭니다. */
+  aspect-ratio: 1;
+  padding: 4px;
+  background-color: #d0cfdb;
+  border: 0;
+  /* border-radius를 매우 큰 값으로 주어 원형 버튼을 만듭니다. */
+  border-radius: 9999px;
+}
+
+/* 'main-cont' 클래스(게임 영역과 컨트롤러를 감싸는 메인 컨테이너)에 적용될 스타일입니다. */
+.main-cont {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* 자식 요소들 사이의 간격을 20px로 설정합니다. */
+  gap: 20px;
+}
+
+/* 'game-box' 클래스(스크롤 영역을 보여주는 창)에 적용될 스타일입니다. */
+.game-box {
+  width: 200px;
+  height: 200px;
+  border: 0;
+  border-radius: 8px;
+  /* 내부 요소(.scroll-area)가 이 박스 크기를 넘어가면 숨깁니다. */
+  overflow: hidden;
+}
+
+/* 'scroll-area' 클래스(실제 게임 배경)에 적용될 스타일입니다. */
+.scroll-area {
+  width: 400px;
+  height: 400px;
+  /* 자식 요소(.target)의 absolute 위치 지정의 기준점이 됩니다. */
+  position: relative;
+  /* 원형 방사형 그라데이션 배경을 적용합니다. */
+  background: radial-gradient(
+    circle,
+    rgba(183, 204, 58, 1) 9%,
+    rgba(73, 198, 74, 1) 10%,
+    rgba(73, 198, 74, 1) 29%,
+    rgba(128, 213, 129, 1) 30%,
+    rgba(128, 213, 129, 1) 47%,
+    rgba(118, 207, 235, 1) 48%,
+    rgba(118, 207, 235, 1) 76%,
+    rgba(179, 232, 242, 1) 77%,
+    rgba(179, 232, 242, 1) 90%,
+    rgba(239, 241, 254, 1) 91%,
+    rgba(239, 241, 254, 1) 100%
+  );
+}
+
+/* 'target' 클래스(사용자가 찾아야 할 목표물)에 적용될 스타일입니다. */
+.target {
+  /* 부모 요소(.scroll-area)를 기준으로 위치를 절대적으로 지정합니다. */
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background-color: #e24d70;
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 2px 2px 0 #ffffff;
+  /* 마우스 커서를 올렸을 때 손가락 모양으로 변경합니다. */
+  cursor: pointer;
+}
+
+/* 'btn-cont' 클래스(방향키 버튼 컨트롤러)에 적용될 스타일입니다. */
+.btn-cont {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 128px;
+  width: 128px;
+  padding: 16px 0;
+  background: #ececf0;
+  border-radius: 8px;
+}
+
+/* 'btn-cont' 내부의 'narrow' 클래스(좌우 버튼을 담는 행)에 적용될 스타일입니다. */
+.btn-cont .narrow {
+  display: flex;
+  /* 자식 요소(좌, 우 버튼)를 양쪽 끝으로 정렬합니다. */
+  justify-content: space-around;
+  width: 100%;
+}
+
+/* ::after 가상 요소를 사용하여 CSS만으로 화살표 모양을 만듭니다. */
+/* 위쪽 화살표 */
+.scroll-up::after {
+  content: "";
+  width: 0px;
+  height: 0px;
+  border-style: solid;
+  /* 아래쪽 테두리에만 색상을 주어 위를 향하는 삼각형을 만듭니다. */
+  border-width: 0 6px 10.4px 6px;
+  border-color: transparent transparent #000000 transparent;
+  transform: rotate(0deg);
+}
+
+/* 왼쪽 화살표 */
+.scroll-left::after {
+  content: "";
+  width: 0px;
+  height: 0px;
+  border-style: solid;
+  /* 오른쪽 테두리에만 색상을 주어 왼쪽을 향하는 삼각형을 만듭니다. */
+  border-width: 6px 10.4px 6px 0;
+  border-color: transparent #000000 transparent transparent;
+  transform: rotate(0deg);
+}
+
+/* 오른쪽 화살표 */
+.scroll-right::after {
+  content: "";
+  width: 0px;
+  height: 0px;
+  border-style: solid;
+  /* 왼쪽 테두리에만 색상을 주어 오른쪽을 향하는 삼각형을 만듭니다. */
+  border-width: 6px 0 6px 10.4px;
+  border-color: transparent transparent transparent #000000;
+  transform: rotate(0deg);
+}
+
+/* 아래쪽 화살표 */
+.scroll-down::after {
+  content: "";
+  width: 0px;
+  height: 0px;
+  border-style: solid;
+  /* 위쪽 테두리에만 색상을 주어 아래를 향하는 삼각형을 만듭니다. */
+  border-width: 10.4px 6px 0 6px;
+  border-color: #000000 transparent transparent transparent;
+  transform: rotate(0deg);
+}

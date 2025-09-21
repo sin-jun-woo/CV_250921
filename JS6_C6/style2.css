@@ -1,0 +1,51 @@
+/* body 태그에 적용될 스타일입니다. 페이지 전체 콘텐츠를 중앙에 배치합니다. */
+body {
+  /* 자식 요소들을 Flexbox 레이아웃으로 배치하고 중앙 정렬합니다. */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  height: fit-content;
+}
+
+/* 'container' 클래스(사전 전체를 감싸는 컨테이너)에 적용될 스타일입니다. */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 'dictionary' 클래스(사전 본문)에 적용될 스타일입니다. */
+.dictionary {
+  /* 자식 요소(.scroll-buttons-cont)의 absolute/sticky 위치 지정의 기준점이 됩니다. */
+  position: relative;
+  /* 자식 요소(단어 목록, 스크롤 버튼)를 가로로 배치하고 양쪽 끝으로 보냅니다. */
+  display: flex;
+  justify-content: space-between;
+  width: 270px;
+  height: 300px;
+  border: 1px solid grey;
+  /* 내용이 높이를 넘어가면 세로 스크롤바를 표시합니다. */
+  overflow-y: scroll;
+}
+
+/* 'scroll-buttons-cont' 클래스(스크롤 버튼 컨테이너)에 적용될 스타일입니다. */
+.scroll-buttons-cont {
+  /* 스크롤 시 상위 컨테이너(.dictionary) 내에서 위치가 고정됩니다. */
+  position: sticky;
+  /* 상단과 오른쪽에 붙도록 설정합니다. */
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  /* 버튼들을 컨테이너의 아래쪽 끝으로 정렬합니다. */
+  justify-content: end;
+  height: 100%;
+}
+
+/* button 태그에 적용될 스타일입니다. */
+button {
+  padding: 4px;
+  /* 위 0, 좌우 8px, 아래 8px의 바깥 여백을 줍니다. */
+  margin: 0 8px 8px;
+}

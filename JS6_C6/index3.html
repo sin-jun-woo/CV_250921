@@ -1,0 +1,47 @@
+<!-- HTML5 문서 유형임을 선언합니다. -->
+<!DOCTYPE html>
+<!-- <html>은 HTML 문서의 최상위 요소입니다. 콘텐츠가 한국어이므로 lang="ko"로 변경하는 것이 좋습니다. -->
+<html lang="ko">
+  <head>
+    <!-- 문자 인코딩을 UTF-8로 설정하여 한글 등 다국어 문자가 깨지지 않도록 합니다. -->
+    <meta charset="UTF-8" />
+    <!-- 뷰포트 설정을 통해 모바일 기기 등 다양한 화면 크기에서 페이지가 적절하게 보이도록 합니다. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 브라우저 탭에 표시될 문서의 제목을 설정합니다. -->
+    <title>Document</title>
+    <!-- normalize.css를 CDN을 통해 연결하여 브라우저마다 다른 기본 스타일을 초기화하고 일관성을 유지합니다. -->
+    <link
+      rel="stylesheet"
+      href="https://storage.googleapis.com/codingvalley/src/WPH_C6-3_normalize.css"
+    />
+    <!-- 이 페이지에 적용할 사용자 정의 스타일시트(style3.css)를 연결합니다. -->
+    <link rel="stylesheet" href="./style3.css" />
+  </head>
+  <!-- <body> 태그는 웹페이지에 실제로 표시되는 모든 콘텐츠를 담는 부분입니다. -->
+  <body>
+    <!-- id="container"와 class="main-cont"는 게임 전체를 감싸는 메인 컨테이너입니다. -->
+    <div id="container" class="main-cont">
+      <!-- <h1>은 게임의 제목을 나타냅니다. -->
+      <h1>나 잡아봐라!</h1>
+      <!-- id="game-box"는 사용자가 볼 수 있는 게임 화면(뷰포트) 역할을 합니다. CSS에서 overflow:hidden으로 설정됩니다. -->
+      <div id="game-box" class="game-box">
+        <!-- id="scroll-area"는 실제 게임이 진행되는 더 넓은 영역입니다. JavaScript로 이 영역을 스크롤하여 게임 화면을 이동시킵니다. -->
+        <div id="scroll-area" class="scroll-area"></div>
+      </div>
+      <!-- id="btn-container"는 방향키 버튼들을 담는 컨트롤러입니다. -->
+      <div id="btn-container" class="btn-cont">
+        <!-- 위로 스크롤하는 버튼입니다. -->
+        <button id="scroll-up" class="scroll-up"></button>
+        <!-- 좌우 버튼을 한 줄에 배치하기 위한 div입니다. -->
+        <div class="narrow">
+          <button id="scroll-left" class="scroll-left"></button>
+          <button id="scroll-right" class="scroll-right"></button>
+        </div>
+        <!-- 아래로 스크롤하는 버튼입니다. -->
+        <button id="scroll-down" class="scroll-down"></button>
+      </div>
+    </div>
+    <!-- 외부 JavaScript 파일(app3.js)을 연결합니다. 게임 로직과 컨트롤러 동작을 담당합니다. -->
+    <script src="./app3.js"></script>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+/* body 태그에 적용될 스타일입니다. 페이지 전체 콘텐츠를 중앙에 배치합니다. */
+body {
+  /* 자식 요소들을 Flexbox 레이아웃으로 배치하고 중앙 정렬합니다. */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  /* 높이를 콘텐츠 크기에 맞게 자동으로 조절합니다. */
+  height: fit-content;
+}
+
+/* button 태그에 적용될 스타일입니다. */
+button {
+  /* 테두리를 제거합니다. */
+  border: none;
+  /* border-radius를 매우 큰 값으로 주어 알약 모양을 만듭니다. */
+  border-radius: 9999px;
+  /* 위아래 2.5%, 좌우 5%의 안쪽 여백을 줍니다. */
+  padding: 2.5% 5%;
+}
+
+/* 'container' 클래스(박스 그리드)에 적용될 스타일입니다. */
+.container {
+  /* 자식 요소들을 Grid 레이아웃으로 배치합니다. */
+  display: grid;
+  /* 3개의 동일한 너비(1fr)를 가진 열을 만듭니다. */
+  grid-template-columns: 1fr 1fr 1fr;
+  width: 100%;
+  /* 최대 너비를 500px로 제한하여 너무 커지지 않게 합니다. */
+  max-width: 500px;
+  height: 100%;
+  /* 아래쪽에 4%의 바깥 여백을 줍니다. */
+  margin-bottom: 4%;
+}
+
+/* 'box' 클래스(각각의 원)에 적용될 스타일입니다. */
+.box {
+  /* 모든 방향에 3%의 바깥 여백을 줍니다. */
+  margin: 3%;
+  /* 가로 세로 비율을 1:1로 고정하여 정사각형을 만듭니다. */
+  aspect-ratio: 1;
+  /* 모서리를 50% 둥글게 만들어 완벽한 원으로 만듭니다. */
+  border-radius: 50%;
+  /* 기본 배경색을 설정합니다. */
+  background-color: #e8eaf1;
+}
+
+/* 3의 배수인 'box' 요소(3번째, 6번째, ...)에 적용될 스타일입니다. */
+.box:nth-child(3n) {
+  /* 밝기를 87.5%로 낮추어 색상을 어둡게 합니다. */
+  filter: brightness(0.875);
+}
+
+/* 3으로 나눈 나머지가 1인 'box' 요소(1번째, 4번째, ...)에 적용될 스타일입니다. */
+.box:nth-child(3n + 1) {
+  /* 밝기를 97.5%로 약간 낮추어 색상을 미세하게 어둡게 합니다. */
+  filter: brightness(0.975);
+}

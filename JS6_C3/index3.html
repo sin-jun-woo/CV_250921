@@ -1,0 +1,47 @@
+<!-- HTML5 문서 유형임을 선언합니다. -->
+<!DOCTYPE html>
+<!-- <html>은 HTML 문서의 최상위 요소입니다. 콘텐츠가 한국어이므로 lang="ko"로 변경하는 것이 좋습니다. -->
+<html lang="ko">
+  <!-- <head> 태그는 문서의 메타데이터(제목, 스타일시트 등)를 담는 부분입니다. -->
+  <head>
+    <!-- 문자 인코딩을 UTF-8로 설정하여 한글 등 다국어 문자가 깨지지 않도록 합니다. -->
+    <meta charset="UTF-8" />
+    <!-- 뷰포트 설정을 통해 모바일 기기 등 다양한 화면 크기에서 페이지가 적절하게 보이도록 합니다. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 브라우저 탭에 표시될 문서의 제목을 설정합니다. -->
+    <title>Document</title>
+    <!-- normalize.css를 CDN을 통해 연결하여 브라우저마다 다른 기본 스타일을 초기화하고 일관성을 유지합니다. -->
+    <link
+      rel="stylesheet"
+      href="https://storage.googleapis.com/codingvalley/src/WPH_C3-3_normalize.css"
+    />
+    <!-- 이 페이지에 적용할 사용자 정의 스타일시트(style3.css)를 연결합니다. -->
+    <link rel="stylesheet" href="./style3.css" />
+  </head>
+  <!-- <body> 태그는 웹페이지에 실제로 표시되는 모든 콘텐츠를 담는 부분입니다. -->
+  <body>
+    <!-- class="container"는 전체 콘텐츠를 감싸는 컨테이너입니다. -->
+    <!-- class="overflow-controlled"는 CSS에서 내용의 높이를 제한하고 넘치는 부분을 숨기는 역할을 합니다. -->
+    <div class="container overflow-controlled">
+      <!-- <h1>은 페이지의 주 제목을 나타냅니다. -->
+      <h1>협곡일보</h1>
+      <!-- class="title"은 부제목과 버튼을 그룹화하는 구역입니다. -->
+      <div class="title">
+        <!-- <h4>는 기사의 부제목을 나타냅니다. <br> 태그는 줄바꿈을 합니다. -->
+        <h4>한국은 IT 강국이 <br />될 것인가?</h4>
+        <!-- id="toggle-button"은 JavaScript에서 이 버튼을 식별하고 제어하는 데 사용됩니다. -->
+        <button id="toggle-button">콘텐츠 보기</button>
+      </div>
+      <!-- class="content"는 기사의 본문 내용을 담는 단락입니다. -->
+      <p class="content">
+        한국의 주요 IT 기업들이 새로운 기술 혁신을 추구하고 있으며, 이는 글로벌
+        시장에서의 경쟁력을 향상시킬 것으로 전망된다. 또한, 한국의 수출이
+        증가하고 있으며, 주요 산업 부문에서의 성장이 예상되고 있다. 그러나
+        최근의 원자재 가격 상승과 글로벌 무역의 불확실성으로 인해 경제 전망에는
+        일부 불확실성이 남아있다.
+      </p>
+    </div>
+    <!-- 외부 JavaScript 파일(app3.js)을 연결합니다. 버튼 클릭과 같은 상호작용을 처리합니다. -->
+    <script src="./app3.js"></script>
+  </body>
+</html>

@@ -1,0 +1,136 @@
+/* body 태그에 적용될 스타일입니다. 페이지 전체 콘텐츠를 중앙에 배치합니다. */
+body {
+  /* 자식 요소들을 Flexbox 레이아웃으로 배치하고 중앙 정렬합니다. */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: fit-content;
+}
+
+/* h1 태그(제목)에 적용될 스타일입니다. */
+h1 {
+  /* 위아래/좌우 바깥 여백을 설정합니다. */
+  margin: 2.5% 0 10%;
+  /* 텍스트 아래에 물결 모양의 밑줄을 추가합니다. */
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: #d5d4d4;
+}
+
+/* label 태그에 적용될 스타일입니다. */
+label {
+  /* 오른쪽에 8px의 바깥 여백을 줍니다. */
+  margin-right: 8px;
+}
+
+/* type이 "date"인 input 요소에 적용될 스타일입니다. */
+input[type="date"] {
+  padding: 0 8px;
+  background: #ffffff66;
+  border: 1.5px solid #81838c66;
+  border-radius: 9999px;
+  /* 포커스 시 나타나는 기본 테두리를 제거합니다. */
+  outline: none;
+}
+
+/* Webkit 기반 브라우저에서 날짜 선택 아이콘을 숨깁니다. */
+input::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+/* 'container' 클래스(가계부 전체)에 적용될 스타일입니다. */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* 최대 너비를 300px로 제한합니다. */
+  max-width: 300px;
+  padding: 20px;
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  /* 부드러운 그림자 효과를 추가합니다. */
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+/* 'form-inner' 클래스(입력 폼 영역)에 적용될 스타일입니다. */
+.form-inner {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 'form-inner' 내부의 div(라벨과 입력창 한 쌍)에 적용될 스타일입니다. */
+.form-inner > div {
+  display: flex;
+}
+
+/* 'form-inner' 내부의 라벨과 입력창에 공통으로 적용될 스타일입니다. */
+.form-inner label,
+.form-inner input {
+  margin-bottom: 2%;
+}
+
+/* 'form-inner' 내부의 라벨에 적용될 스타일입니다. */
+.form-inner label {
+  /* 공간이 부족해도 라벨의 크기가 줄어들지 않도록 합니다. */
+  flex-shrink: 0;
+}
+
+/* 'form-inner' 내부의 입력창에 적용될 스타일입니다. */
+.form-inner input {
+  /* 가능한 모든 너비를 차지하도록 설정합니다. */
+  width: 100%;
+  border-radius: 8px;
+  border: 1.5px solid #81838c66;
+}
+
+/* 'list-form' 클래스(항목 리스트 영역)에 적용될 스타일입니다. */
+.list-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 'list-wrap' 클래스(리스트와 총 금액을 감싸는 영역)에 적용될 스타일입니다. */
+.list-wrap {
+  width: 100%;
+  margin: 8px 0 16px;
+}
+
+/* 'list-wrap' 내부의 h3 태그(총 금액)에 적용될 스타일입니다. */
+.list-wrap h3 {
+  /* 텍스트를 오른쪽으로 정렬합니다. */
+  text-align: end;
+}
+
+/* 'item' 클래스(개별 항목)에 적용될 스타일입니다. */
+.item {
+  display: flex;
+  /* 자식 요소(항목명, 금액)를 양쪽 끝으로 보냅니다. */
+  justify-content: space-between;
+}
+
+/* 'total' 클래스(총 금액 숫자)에 적용될 스타일입니다. */
+.total {
+  margin: 0 0 0 2%;
+  /* 텍스트 아래에 이중 밑줄을 추가합니다. */
+  text-decoration: underline;
+  text-decoration-style: double;
+  text-decoration-color: #d73f5c99;
+}
+
+/* 'total' 클래스 뒤에 '원' 단위를 가상 요소로 추가합니다. */
+.total::after {
+  content: "원";
+}
+
+/* 'add-btn' 클래스(추가 버튼)에 적용될 스타일입니다. */
+.add-btn {
+  padding: 3% 5%;
+  color: #fff;
+  background-color: #187eec;
+  margin: 7.5% 0 2.5%;
+  border: none;
+  border-radius: 8px;
+}

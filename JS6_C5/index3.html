@@ -1,0 +1,58 @@
+<!-- HTML5 문서 유형임을 선언합니다. -->
+<!DOCTYPE html>
+<!-- <html>은 HTML 문서의 최상위 요소입니다. 콘텐츠가 한국어이므로 lang="ko"로 변경하는 것이 좋습니다. -->
+<html lang="ko">
+  <head>
+    <!-- 문자 인코딩을 UTF-8로 설정하여 한글 등 다국어 문자가 깨지지 않도록 합니다. -->
+    <meta charset="UTF-8" />
+    <!-- 뷰포트 설정을 통해 모바일 기기 등 다양한 화면 크기에서 페이지가 적절하게 보이도록 합니다. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 브라우저 탭에 표시될 문서의 제목을 설정합니다. -->
+    <title>Document</title>
+    <!-- normalize.css를 CDN을 통해 연결하여 브라우저마다 다른 기본 스타일을 초기화하고 일관성을 유지합니다. -->
+    <link
+      rel="stylesheet"
+      href="https://storage.googleapis.com/codingvalley/src/WPH_C5-3_normalize.css"
+    />
+    <!-- 이 페이지에 적용할 사용자 정의 스타일시트(style3.css)를 연결합니다. -->
+    <link rel="stylesheet" href="./style3.css" />
+  </head>
+  <!-- <body> 태그는 웹페이지에 실제로 표시되는 모든 콘텐츠를 담는 부분입니다. -->
+  <body>
+    <!-- class="container"는 가계부 앱 전체를 감싸는 주된 컨테이너입니다. -->
+    <div class="container">
+      <!-- <h1>은 페이지의 가장 중요한 제목을 나타냅니다. -->
+      <h1>가계부</h1>
+      <!-- 날짜를 표시하는 부분입니다. disabled 속성으로 사용자가 직접 수정하는 것을 막고, JavaScript로 제어합니다. -->
+      <div><input type="date" id="date" disabled /></div>
+      <!-- class="list-wrap"은 지출 내역 리스트와 총합계를 그룹화하는 컨테이너입니다. -->
+      <div class="list-wrap">
+        <!-- id="list"는 JavaScript를 통해 추가되는 지출 항목들이 표시될 영역입니다. -->
+        <div id="list"></div>
+        <!-- 총합계를 표시하는 부분입니다. -->
+        <h3>총합:<span id="total" class="total"></span></h3>
+      </div>
+      <!-- 지출 내역을 입력하고 추가하는 폼(form) 영역입니다. -->
+      <div>
+        <!-- id="list-form"은 JavaScript에서 폼 제출(submit) 이벤트를 처리하는 데 사용됩니다. -->
+        <form id="list-form" class="list-form">
+          <!-- class="form-inner"는 폼 내부의 입력 필드들을 그룹화합니다. -->
+          <div class="form-inner">
+            <div>
+              <label for="title">어디에 썼나요?</label>
+              <input type="text" id="title" required />
+            </div>
+            <div>
+              <label for="price">얼마를 썼나요?</label>
+              <input type="number" id="price" min="0" required />
+            </div>
+          </div>
+          <!-- type="submit"은 이 버튼을 누르면 폼이 제출되도록 합니다. -->
+          <input id="add-btn" class="add-btn" type="submit" value="추가하기" />
+        </form>
+      </div>
+    </div>
+    <!-- 외부 JavaScript 파일(app3.js)을 연결합니다. 가계부의 모든 동적 기능을 담당합니다. -->
+    <script src="./app3.js"></script>
+  </body>
+</html>

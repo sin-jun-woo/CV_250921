@@ -1,0 +1,114 @@
+/* :root 가상 클래스를 사용하여 문서 전체에서 사용할 수 있는 CSS 변수(색상)를 정의합니다. */
+:root {
+  --primary-color: #d1e9d6;
+  --secondary-color: #d8e4f6;
+  --default-color: #e8eaf1;
+  --unfocused-color: #dadde6;
+}
+
+/* body 태그에 적용될 스타일입니다. 페이지 전체 레이아웃을 설정합니다. */
+body {
+  /* 자식 요소들을 Flexbox 레이아웃으로 배치하고 세로로 정렬합니다. */
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  /* 높이를 콘텐츠 크기에 맞게 자동으로 조절합니다. */
+  height: fit-content;
+  /* 최소 높이를 550px로 설정하여 콘텐츠가 적어도 이 높이를 가지도록 합니다. */
+  min-height: 550px;
+}
+
+/* input과 button 요소에 적용될 공통 스타일입니다. */
+input,
+button {
+  /* 테두리를 제거합니다. */
+  border: none;
+  /* border-radius를 매우 큰 값으로 주어 알약 모양을 만듭니다. */
+  border-radius: 9999px;
+  /* 위아래 2.5%, 좌우 5%의 안쪽 여백을 줍니다. */
+  padding: 2.5% 5%;
+}
+
+/* 모든 input 요소에 적용될 스타일입니다. */
+input {
+  background-color: #f0f0f4;
+}
+
+/* 텍스트 입력창과 체크박스에 적용될 스타일입니다. */
+input[type="text"],
+input[type="checkbox"] {
+  /* 오른쪽에 6px의 바깥 여백을 줍니다. */
+  margin-right: 6px;
+}
+
+/* 모든 button 요소에 적용될 기본 스타일입니다. */
+button {
+  /* 위에서 정의한 '--default-color' 변수를 배경색으로 사용합니다. */
+  background-color: var(--default-color);
+}
+
+/* 'primary' 클래스를 가진 버튼에 적용될 스타일입니다. */
+button.primary {
+  background-color: var(--primary-color);
+}
+
+/* 'secondary' 클래스를 가진 버튼에 적용될 스타일입니다. */
+button.secondary {
+  background-color: var(--secondary-color);
+}
+
+/* ul과 ol 태그(리스트)에 적용될 스타일입니다. */
+ul,
+ol {
+  /* 브라우저가 기본으로 적용하는 왼쪽 안쪽 여백을 제거합니다. */
+  padding-left: 0;
+}
+
+/* li 태그(리스트 아이템)에 적용될 스타일입니다. */
+li {
+  /* 기본 리스트 마커(점, 숫자 등)를 제거합니다. */
+  list-style: none;
+  /* 텍스트 아래에 물결 모양의 밑줄을 추가합니다. */
+  text-decoration-line: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: #c7c7cd;
+}
+
+/* 마지막 자식이 아닌 모든 li 태그에 적용될 스타일입니다. */
+li:not(:last-child) {
+  /* 아래쪽에 2.5%의 바깥 여백을 주어 아이템 간 간격을 만듭니다. */
+  margin-bottom: 2.5%;
+}
+
+/* 'container' 클래스(전체 콘텐츠 래퍼)에 적용될 스타일입니다. */
+.container {
+  width: 100%;
+  /* 최대 너비를 500px로 제한하여 너무 커지지 않게 합니다. */
+  max-width: 500px;
+}
+
+/* 'todo-add-container' 클래스(할 일 추가 영역)에 적용될 스타일입니다. */
+.todo-add-container {
+  /* 자식 요소(입력창, 버튼)를 가로로 배치합니다. */
+  display: flex;
+}
+
+/* 'todo-add-container'의 직계 자식인 텍스트 입력창에 적용될 스타일입니다. */
+.todo-add-container > input[type="text"] {
+  /* 가능한 모든 너비를 차지하도록 설정합니다. */
+  width: 100%;
+}
+
+/* 'button-container' 클래스(버튼 그룹)에 적용될 스타일입니다. */
+.button-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* 'button-container' 내부의 모든 버튼에 적용될 스타일입니다. */
+.button-container button {
+  width: 100%;
+  /* 아래쪽에 3%의 바깥 여백을 줍니다. */
+  margin-bottom: 3%;
+}
